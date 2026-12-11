@@ -69,7 +69,7 @@ Before installing, ensure your server meets the following requirements:
 Installing **Hypriv OS** is quick and straightforward. Connect to your server via SSH and run:
 
 ```bash
-curl -sL https://raw.githubusercontent.com/HyPrivOS/InstallHyprivOS/main/install.sh | sudo bash
+curl -sL https://raw.githubusercontent.com/HyprivTech/InstallHyprivOS/main/install.sh | sudo bash
 ```
 
 ### During Installation:
@@ -80,7 +80,7 @@ curl -sL https://raw.githubusercontent.com/HyPrivOS/InstallHyprivOS/main/install
 
 > **Non-interactive / Automated Install:**
 > ```bash
-> curl -sL https://raw.githubusercontent.com/HyPrivOS/InstallHyprivOS/main/install.sh | sudo HYPRIV_PORT=3456 HYPRIV_ADMIN_USER=admin HYPRIV_ADMIN_PASS='YourStrongPass' bash
+> curl -sL https://raw.githubusercontent.com/HyprivTech/InstallHyprivOS/main/install.sh | sudo HYPRIV_PORT=3456 HYPRIV_ADMIN_USER=admin HYPRIV_ADMIN_PASS='YourStrongPass' bash
 > ```
 
 ---
