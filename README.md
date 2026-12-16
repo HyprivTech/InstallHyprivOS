@@ -15,12 +15,12 @@
 **Hypriv OS** is a lightweight, powerful, and secure **Universal Linux Server Management Platform**. Engineered with a native **Rust (Axum + Tokio)** backend and an intuitive browser-based OS desktop, it simplifies Linux server administration into a single unified dashboard.
 
 Whether you manage a single VPS or client hosting infrastructure, **Hypriv OS** puts complete control at your fingertips:
-- **Domain & Hosting + Nginx & SSL**: Deploy static, Node.js, or Python apps to custom domains with automated Nginx configs and Let's Encrypt SSL certificates.
-- **File Manager & Web Project IDE**: Full server file explorer, archive extraction, permissions management, code editor, and live terminal.
-- **PM2 & Process Supervision**: Manage Node.js / app processes with live port detection, resource metrics, and logs.
-- **Multi-Engine Database Suite**: Manage MariaDB/MySQL, PostgreSQL, MongoDB, and Redis with 1-click backups and connection strings.
-- **Ports & UFW Firewall**: Control open ports, LAN rules, and UFW policies visually.
-- **GitHub Manager & Hypriv Mailbox**: Connect GitHub tokens for commit/push workflows and administer local mailboxes & cron jobs.
+- **Domain & Hosting + Nginx & SSL**: Adding a domain automatically creates Nginx config for that domain serving `projects/<domain>/dist` statically, with manual Nginx editing, proxy port switching, reload, and Let's Encrypt Certbot SSL.
+- **File Manager & VS Code-Style IDE**: Full server file explorer with file preview (images, PDF, audio, video, code), download, copy/cut/paste, and delete; code editor with VS Code Dark+/Light+ themes, Run/Build commands, drag-resizable terminal height, and automatic folder `cwd` sync.
+- **PM2 & System Service Control**: Complete PM2 table (Name, Port, Project Directory, per-row Restart/Logs/Flush/Delete + bulk Restart All, Delete All, Flush All, PM2 Save) plus System Monitor views for running servers/apps and startup boot services.
+- **Multi-Engine Database Suite + Cron Backups**: Install MariaDB, PostgreSQL, or MongoDB; manage databases/users, reset passwords, view/download/restore backups, and schedule daily automated backup cron jobs.
+- **Day & Night Theme + Hardware Controls**: Instant Start-menu Day/Night theme toggle, responsive mobile layout, multi-monitor mirror support, and admin-only taskbar hardware controls (Windows-style Wi-Fi flyout, LAN status, and accurate battery/AC telemetry).
+- **Ports & UFW Firewall + Persistence**: Open-port firewall defaults with visual UFW policy management, plus persistent SSH and network connectivity even when logged out.
 
 ---
 
@@ -45,7 +45,8 @@ Whether you manage a single VPS or client hosting infrastructure, **Hypriv OS** 
 
 ## ✨ Key Features & Benefits
 
-- ⚡ **Lightning Fast Setup**: Get your server management dashboard up and running in under a minute with a single command.
+- ⚡ **Lightning Fast Setup**: Get your server management dashboard up and running in under a minute with a single command and clean 0–100% progress bar.
+- 🌓 **Day & Night Themes + Mobile-Ready UI**: Switch seamlessly between polished Day and Night themes directly from the Start menu on desktop or mobile browsers.
 - 🛡️ **Highly Secure**: Built-in bcrypt authentication, JWT sessions, optional 2-Step Verification (SMTP OTP), and integrated UFW firewall management.
 - 📊 **Real-Time Monitoring**: Live telemetry gauges for CPU load, RAM usage, Disk storage, Server IPv4/IPv6, and active processes.
 - 📦 **Zero Source Exposure**: Ships as a single self-contained native binary with embedded web assets for maximum speed and security.
@@ -75,7 +76,7 @@ curl -sL https://raw.githubusercontent.com/HyprivTech/InstallHyprivOS/main/insta
 ### During Installation:
 1. The script automatically verifies your OS and system architecture (`x86_64`).
 2. It installs all required background dependencies (`nginx`, `certbot`, `ufw`, `nodejs`, `pm2`, `openssl`, etc.).
-3. You will be prompted to choose a **Port** (default: `3456`) and set your **Admin Username** (default: `admin`) & **Admin Password** (default: `admin123`).
+3. You will be prompted to choose a **Port** (default: `3456`) and set your **Admin Username** (default: `admin`) & **Admin Password** (default: `admin123`), and your exact login credentials & URL are displayed clearly once installation completes.
 4. A random production `JWT_SECRET` is generated, firewall rules are configured, and `hypriv-os.service` is enabled and started immediately.
 
 > **Non-interactive / Automated Install:**
